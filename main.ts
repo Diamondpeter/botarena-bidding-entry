@@ -20,6 +20,8 @@ interface Moment {
 }
 
 function decide(m: Moment): string {
+  // Cheapest bid that still beats cost; seat and order number do not
+  // change it, since validity is judged on this line alone.
   const bid: number = 3 * m.size + 1;
   if (m.size <= m.capacity && bid <= m.ceiling) {
     return String(bid);
